@@ -1,0 +1,179 @@
+{% load static %}
+
+<header>
+    <!-- Header Start -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<style>
+
+.header-top {
+    padding: 10px 0;
+}
+
+.social-icon {
+    color: #ffffff; /* White color for icons */
+    transition: color 0.3s ease; /* Smooth transition on hover */
+
+} 
+
+.social-icon:hover {
+    color: #ff4800; /* Change to gold color on hover */
+}
+    /* Navbar Background Color */
+
+    .navbar {
+    background-color: #dbe4ec; /* Dark background for the navbar */
+}
+
+/* Navbar Links */
+.navbar-nav .nav-link {
+    color: #ffffff; /* White text color */
+    padding: 15px 20px; /* Spacing around links */
+    transition: color 0.3s ease, background-color 0.3s ease; /* Smooth transition for hover effect */
+    border-radius: 5px; /* Rounded corners */
+}
+
+/* Navbar Links on Hover */
+.navbar-nav .nav-item .nav-link:hover {
+    color: #ff4800; /* Gold color on hover */
+    background-color: rgba(255, 255, 255, 0.1); /* Light background on hover */
+    text-decoration: underline;
+}
+
+/* Active Link Color */
+.navbar-nav .nav-item .nav-link {
+    color: #0b0b0b; /* Gold color for active link */
+    font-weight: bold; /* Bold active link */
+    font-size:large;
+    padding-left:15px ;
+    
+}
+
+/* Search Icon */
+.navbar .fa-search {
+    color: #090909; /* White color for search icon */
+    font-size: 18px; /* Size of the search icon */
+    transition: color 0.3s ease; /* Smooth transition */
+}
+
+.navbar .fa-search:hover {
+    color: #ff4800; /* Gold color on hover */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar {
+        background-color: #343a40; /* Ensure background is consistent on mobile */
+    }
+}
+
+
+</style>
+
+    <div class="header-area">
+        <div class="main-header ">
+            <div class="header-top black-bg d-none d-sm-block">
+                <div class="container">
+                    <div class="row d-flex justify-content-between align-items-center">
+                        <div class="header-info-left">
+                            <ul class="list-unstyled mb-0">
+                                <!-- <li class="text-white">Mobile Number: <strong>{{first_page.mobilenumber}}</strong></li> -->
+                                <!-- <li class="text-white">Email: <strong>{{first_page.email}}</strong></li> -->
+                                <li class="text-white">Email: <strong>dharmtantra@gmail.com</strong></li>
+                            
+                            </ul>
+                        </div>
+                       
+                        <div class="header-info-right d-flex align-items-center">
+                            {%include 'includes1/socialicons.html' %}
+                            
+                       </div> 
+                    </div>
+                </div>
+            </div>
+            
+            {% comment %} ------------------------------ {% endcomment %}
+                             <div class="container-fluid">
+                    {% comment %} <div class="row align-items-center">
+                        <div class="col-xl-8 col-lg-8 col-md-12 header-flex">
+                            <!-- sticky -->
+                            <div class="sticky-logo">
+                                <a href="index.html"><img src="./assets/img/logo/logo.png" alt=""></a>
+                            </div>
+
+                            <!-- Main-menu -->
+                            <div class="main-menu d-none d-md-block">
+                                <nav class="navbar">       
+                                  <div class="navlogo" ><img  src={%static './assets/img/logo.png' height:50px; width:auto; %} alt="" ></div>
+
+                    <ul id="navigation">
+                                        <li><a href="{% url 'index' %}">Home</a></li>
+                                        <li><a href="{% url 'aboutus' %}">About</a></li>
+                                        
+                                        <li><a href="#">Category</a>
+                                            <ul class="submenu">
+                                                {% for cat in cat %}
+                                                <li><a href="{% url 'category_detail' id=cat.id %}">{{ cat.catname }}</a></li>
+                                                {% endfor %}
+                                              
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <a href="{% url 'contactus' %}">Contact</a></li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>             
+                        <div class="col-xl-4 col-lg-4 col-md-4">
+                            <div class="header-right f-right d-none d-lg-block">
+                                <!-- Heder social -->
+                                <!-- Search Nav -->
+                                <div class="nav-search search-switch">
+                                    <a href="{% url 'search_news' %}"><i class="fa fa-search"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Mobile Menu -->
+                        <div class="col-12">
+                            <div class="mobile_menu d-block d-md-none"></div>
+                        </div>
+                    </div> {% endcomment %}
+   <!------------------------------------------------------------------------------ -->
+                    <nav class="navbar navbar-expand-lg navbar-light bg-light header-sticky">
+                        <a class="navbar-brand" href="#">
+                            <img src="{%static './assets/img/logo.png'%}" width="50px" height="50px" alt="DharmTantra">
+                          </a>
+                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                          <span class="navbar-toggler-icon"></span>
+                        </button>
+                      
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                          <ul class="navbar-nav mr-auto">
+                            <li class="nav-item active">
+                              <a class="nav-link" href="{% url 'index' %}">Home <span class="sr-only">(current)</span></a>
+                            </li>
+                            <li class="nav-item">
+                              <a class="nav-link" href="{% url 'aboutus' %}">About</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'contactus' %}">Contact</a>
+                              </li>
+                              {% for cat in cat %}
+                              <li class="nav-item"><a class="nav-link" href="{% url 'category_detail' id=cat.id %}">{{ cat.catname }}</a></li>{% endfor %}
+                            
+                              
+                          </ul>
+                          <div class="">
+                            <a href="{% url 'search_news' %}"><i class="fa fa-search"></i></a>
+                        </div>
+
+                        
+                        
+                        
+                        
+                      </nav>
+                </div>
+            
+        </div>
+    </div>
+    <!-- Header End -->
+</header>

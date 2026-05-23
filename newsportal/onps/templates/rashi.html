@@ -1,0 +1,19 @@
+<section>
+   <h1>Astrology Data</h1>
+    <div id="result"></div>
+
+    <script>
+        async function getAstrologyData() {
+            const response = await fetch('YOUR_API_ENDPOINT', {
+                method: 'GET',
+                headers: {
+                    'Authorization': 'Bearer YOUR_API_KEY'
+                }
+            });
+            const data = await response.json();
+            document.getElementById('result').innerText = JSON.stringify(data, null, 2);
+        }
+
+        getAstrologyData();
+    </script>
+</section>
